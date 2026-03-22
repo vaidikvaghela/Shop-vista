@@ -1,0 +1,31 @@
+{% extends 'ecommerce/base.html' %}
+{% block title %}{{ category.name }} — ShopVista{% endblock %}
+{% block content %}
+<div class="page-header py-4">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'product_list' %}">Shop</a></li>
+                <li class="breadcrumb-item active">{{ category.name }}</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">{{ category.name }}</h1>
+        {% if category.description %}<p class="text-muted">{{ category.description }}</p>{% endif %}
+    </div>
+</div>
+<div class="container py-5">
+    <div class="row g-4">
+        {% for product in products %}
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            {% include 'ecommerce/includes/product_card.html' %}
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <p class="text-muted">No products in this category yet.</p>
+            <a href="{% url 'product_list' %}" class="btn btn-primary-custom">Browse All</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

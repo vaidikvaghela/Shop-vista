@@ -1,0 +1,46 @@
+{% load static %}
+<div class="product-card h-100">
+    {% if product.discount_percent > 0 %}
+    <div class="product-badge sale-badge">-{{ product.discount_percent }}%</div>
+    {% endif %}
+    {% if product.featured %}
+    <div class="product-badge featured-badge">Featured</div>
+    {% endif %}
+
+    <a href="{{ product.get_absolute_url }}" class="product-img-link">
+        <div class="product-img-wrap">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-img">
+            {% else %}
+            <div class="product-img-placeholder">
+                <i class="fas fa-box-open"></i>
+            </div>
+            {% endif %}
+        </div>
+    </a>
+
+    <div class="product-info p-3">
+        <p class="product-category">{{ product.category.name }}</p>
+        <h6 class="product-name">
+            <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
+        </h6>
+        <div class="product-price-row d-flex align-items-center justify-content-between mt-2">
+            <div class="price-group">
+                <span class="product-price">₹{{ product.price }}</span>
+                {% if product.original_price %}
+                <span class="product-original-price">₹{{ product.original_price }}</span>
+                {% endif %}
+            </div>
+            <form method="POST" action="{% url 'add_to_cart' product.id %}">
+                {% csrf_token %}
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" class="btn-add-cart" title="Add to cart">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </form>
+        </div>
+        {% if product.stock == 0 %}
+        <span class="out-of-stock-badge mt-2 d-block">Out of Stock</span>
+        {% endif %}
+    </div>
+</div>

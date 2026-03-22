@@ -1,0 +1,103 @@
+{% extends 'ecommerce/base.html' %}
+{% block title %}Checkout — ShopVista{% endblock %}
+{% block content %}
+
+<div class="page-header py-4">
+    <div class="container">
+        <h1 class="page-title">Checkout</h1>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="checkout-form-card p-4">
+                <h5 class="mb-4">Shipping Details</h5>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" name="full_name" class="form-control" value="{{ user.get_full_name }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control" value="{{ user.email }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" name="phone" class="form-control" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Address</label>
+                            <textarea name="address" class="form-control" rows="2" required></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">City</label>
+                            <input type="text" name="city" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">PIN Code</label>
+                            <input type="text" name="pincode" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <h5 class="mt-4 mb-3">Payment Method</h5>
+                    <div class="payment-options mb-4">
+                        <div class="form-check payment-option p-3 mb-2">
+                            <input class="form-check-input" type="radio" name="payment" id="cod" value="cod" checked>
+                            <label class="form-check-label" for="cod">
+                                <i class="fas fa-money-bill-wave me-2"></i> Cash on Delivery
+                            </label>
+                        </div>
+                        <div class="form-check payment-option p-3 mb-2">
+                            <input class="form-check-input" type="radio" name="payment" id="upi" value="upi">
+                            <label class="form-check-label" for="upi">
+                                <i class="fas fa-mobile-alt me-2"></i> UPI / Google Pay / PhonePe
+                            </label>
+                        </div>
+                        <div class="form-check payment-option p-3">
+                            <input class="form-check-input" type="radio" name="payment" id="card" value="card">
+                            <label class="form-check-label" for="card">
+                                <i class="fas fa-credit-card me-2"></i> Credit / Debit Card
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary-custom w-100 btn-lg">
+                        <i class="fas fa-lock me-2"></i>Place Order — ₹{{ cart.total }}
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Cart Summary -->
+        <div class="col-lg-5">
+            <div class="order-summary p-4">
+                <h5 class="mb-3">Order Summary</h5>
+                {% for item in cart.items.all %}
+                <div class="checkout-item d-flex justify-content-between align-items-center mb-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="qty-badge">{{ item.quantity }}</span>
+                        <span>{{ item.product.name }}</span>
+                    </div>
+                    <span>₹{{ item.subtotal }}</span>
+                </div>
+                {% endfor %}
+                <hr>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Subtotal</span><span>₹{{ cart.total }}</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Shipping</span><span class="text-success">{% if cart.total >= 999 %}Free{% else %}₹99{% endif %}</span>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between fw-bold">
+                    <span>Total</span>
+                    <span class="total-price">₹{% if cart.total >= 999 %}{{ cart.total }}{% else %}{{ cart.total|add:99 }}{% endif %}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

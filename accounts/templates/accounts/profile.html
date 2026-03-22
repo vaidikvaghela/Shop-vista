@@ -1,0 +1,77 @@
+{% extends 'ecommerce/base.html' %}
+{% block title %}My Profile — ShopVista{% endblock %}
+{% block content %}
+
+<div class="page-header py-4">
+    <div class="container">
+        <h1 class="page-title">My Profile</h1>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-3">
+            <div class="profile-sidebar p-4 text-center">
+                <div class="profile-avatar mb-3">
+                    {% if profile.avatar %}
+                    <img src="{{ profile.avatar.url }}" alt="Avatar" class="avatar-img">
+                    {% else %}
+                    <div class="avatar-placeholder">
+                        <span>{{ user.first_name.0|upper }}{{ user.last_name.0|upper }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+                <h5>{{ user.get_full_name|default:user.username }}</h5>
+                <p class="text-muted small">{{ user.email }}</p>
+                <hr>
+                <ul class="profile-nav list-unstyled">
+                    <li><a href="{% url 'profile' %}" class="active"><i class="fas fa-user me-2"></i>Profile</a></li>
+                    <li><a href="{% url 'order_history' %}"><i class="fas fa-box me-2"></i>My Orders</a></li>
+                    <li><a href="{% url 'cart' %}"><i class="fas fa-shopping-bag me-2"></i>Cart</a></li>
+                    <li><a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <div class="profile-card p-4">
+                <h5 class="mb-4">Update Profile</h5>
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">First Name</label>
+                            <input type="text" name="first_name" class="form-control auth-input" value="{{ form.fields.first_name.initial|default:user.first_name }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" name="last_name" class="form-control auth-input" value="{{ form.fields.last_name.initial|default:user.last_name }}">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control auth-input" value="{{ form.fields.email.initial|default:user.email }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone</label>
+                            <input type="text" name="phone" class="form-control auth-input" value="{{ profile.phone }}">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">City</label>
+                            <input type="text" name="city" class="form-control auth-input" value="{{ profile.city }}">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Address</label>
+                            <textarea name="address" class="form-control auth-input" rows="2">{{ profile.address }}</textarea>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Profile Picture</label>
+                            <input type="file" name="avatar" class="form-control">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary-custom mt-4">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
